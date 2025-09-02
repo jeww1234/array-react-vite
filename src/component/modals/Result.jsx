@@ -5,9 +5,6 @@ const Result = ({ selectedProblem }) => {
   console.log("data", selectedProblem.title);
   const [currentAnimals, setCurrentAnimals] = useState([...originAnimals]);
   const [resultValue, setResultValue] = useState(null);
-
-  console.log(resultValue);
-
   useEffect(() => {
     if (!selectedProblem) return;
 
@@ -23,6 +20,7 @@ const Result = ({ selectedProblem }) => {
     } catch (err) {
       resultValue = `Error: ${err.message}`;
       console.log(resultValue)
+      setResultValue(`Error: ${err.message}`);
     }
   }, [selectedProblem]);
 
@@ -45,7 +43,7 @@ const Result = ({ selectedProblem }) => {
       <div className="flex flex-col p-[2em]">
         <div>
           <h2>코드</h2>
-          <p>{selectedProblem.code}</p>
+          <p>{selectedProblem.code.replace(/^return\s+/, "")}</p>
         </div>
         <div>
           <h2>설명</h2>
